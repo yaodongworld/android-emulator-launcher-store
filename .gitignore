@@ -1,0 +1,10 @@
+build/
+Delivery/
+packaging/msix/Assets/
+packaging/msix/StoreIdentity.json
+*.pfx
+*.cer
+*.pvk
+*.appxsym
+Thumbs.db
+Desktop.ini
