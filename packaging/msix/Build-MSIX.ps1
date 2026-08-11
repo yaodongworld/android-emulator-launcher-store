@@ -2,11 +2,14 @@
 param(
     [string] $Configuration = 'Release',
     [string] $Version = '1.0.3.0',
-    [string] $IdentityFile = (Join-Path $PSScriptRoot 'StoreIdentity.json'),
+    [string] $IdentityFile,
     [Parameter(Mandatory)] [string] $ExePath
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($IdentityFile)) {
+    $IdentityFile = Join-Path $PSScriptRoot 'StoreIdentity.json'
+}
 $projectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $manifestTemplate = Join-Path $PSScriptRoot 'AppxManifest.template.xml'
 $assetDirectory = Join-Path $PSScriptRoot 'Assets'
