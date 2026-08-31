@@ -25,8 +25,8 @@ The two projects have independent version control and release histories. Buildin
 
    ```powershell
    .\packaging\msix\Build-MSIX.ps1 `
-     -Version 1.0.3.0 `
-     -ExePath "C:\path\to\Android Emulator Launcher v1.0.3.exe"
+     -Version 1.0.5.0 `
+     -ExePath "C:\path\to\Android Emulator Launcher v1.0.5.exe"
    ```
 
 Microsoft Store signs the production MSIX after certification. A separate development certificate is required only for local installation testing.

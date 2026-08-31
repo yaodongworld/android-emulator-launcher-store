@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string] $Configuration = 'Release',
-    [string] $Version = '1.0.3.0',
+    [string] $Version = '1.0.5.0',
     [string] $IdentityFile,
     [Parameter(Mandatory)] [string] $ExePath
 )
@@ -20,7 +20,7 @@ $deliveryDirectory = Join-Path $projectRoot "Delivery\Store\v$($Version.Substrin
 $outputPackage = Join-Path $deliveryDirectory "Android.Emulator.Launcher_$($Version)_x64.msix"
 
 if ($Version -notmatch '^\d+\.\d+\.\d+\.\d+$') {
-    throw 'MSIX Version must contain four numeric components, for example 1.0.3.0.'
+    throw 'MSIX Version must contain four numeric components, for example 1.0.5.0.'
 }
 if (-not (Test-Path -LiteralPath $IdentityFile)) {
     throw "Store identity file not found: $IdentityFile. Copy StoreIdentity.example.json to StoreIdentity.json and use the exact values from Partner Center > Product management > Product identity."
