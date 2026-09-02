@@ -43,4 +43,4 @@ Store screenshots are generated independently from verified UI captures. Optiona
   -LightCrop "16,8,1317,1218"
 ```
 
-The generated screenshots are centered on a 1366 x 768 canvas, which satisfies the Microsoft Store desktop screenshot minimum.
+The generated screenshots use a 1920 x 1080 Fluent presentation layout with the real application window, English feature copy, and separate light and dark treatments.
