@@ -77,6 +77,15 @@ function Save-StoreScreenshot(
     $logo = [System.Drawing.Image]::FromFile($logoPath)
     try {
         $sourceRectangle = Get-SourceRectangle $source $Crop
+        # DWM captures include a narrow outside frame around rounded windows.
+        # Trim it before composition so no black edge or square corner leaks
+        # into Store artwork.
+        $frameTrim = 3
+        $sourceRectangle = [System.Drawing.Rectangle]::new(
+            $sourceRectangle.X + $frameTrim,
+            $sourceRectangle.Y + $frameTrim,
+            $sourceRectangle.Width - ($frameTrim * 2),
+            $sourceRectangle.Height - ($frameTrim * 2))
         $width = 1920; $height = 1080
         $bitmap = [System.Drawing.Bitmap]::new($width, $height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
         $bitmap.SetResolution(96, 96)
@@ -141,13 +150,16 @@ function Save-StoreScreenshot(
             }
 
             $destination = [System.Drawing.Rectangle]::new($windowX, $windowY, $windowWidth, $windowHeight)
-            $graphics.DrawImage($source, $destination, $sourceRectangle, [System.Drawing.GraphicsUnit]::Pixel)
-            $border = [System.Drawing.Pen]::new($(if ($Dark) {
-                [System.Drawing.Color]::FromArgb(60, 255, 255, 255)
-            } else {
-                [System.Drawing.Color]::FromArgb(36, 64, 43, 85)
-            }), 1)
-            try { $graphics.DrawRectangle($border, $destination) } finally { $border.Dispose() }
+            $windowPath = New-RoundedPath ([System.Drawing.RectangleF]::new(
+                $destination.X, $destination.Y, $destination.Width, $destination.Height)) 14
+            $graphicsState = $graphics.Save()
+            try {
+                $graphics.SetClip($windowPath)
+                $graphics.DrawImage($source, $destination, $sourceRectangle, [System.Drawing.GraphicsUnit]::Pixel)
+            } finally {
+                $graphics.Restore($graphicsState)
+                $windowPath.Dispose()
+            }
             $bitmap.Save($OutputPath, [System.Drawing.Imaging.ImageFormat]::Png)
         } finally {
             $graphics.Dispose(); $bitmap.Dispose()
