@@ -10,9 +10,9 @@
 
 ## Package
 
-- Upload the generated x64 `.msix` from `Delivery/Store/v1.0.5`.
+- Upload the generated x64 `.msix` from `Delivery/Store/v1.1.0`.
 - Offer the package only to **Windows 10 Desktop** and **Windows 11 Desktop** device families.
-- Confirm package version `1.0.5.0`, architecture `x64`, and minimum OS `10.0.17763.0`.
+- Confirm package version `1.1.0.0`, architecture `x64`, and minimum OS `10.0.17763.0`.
 - Explain the `runFullTrust` capability using the text in `store/listing/en-US.md`.
 
 ## Properties
